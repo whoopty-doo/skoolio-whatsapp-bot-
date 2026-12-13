@@ -30,9 +30,9 @@ Set `PUBLIC_SITE_URL` to the approved preview/production URL for sitemap and can
 
 ## Automatic GitHub → Cloudflare Pages deployment
 
-The existing repository provides Git version control. A path-filtered GitHub workflow checks this website on pushes and pull requests. No commit, push or cloud project creation has been performed by the initial build.
+The website is versioned in `whoopty-doo/skoolio-whatsapp-bot-`, on branch `website/skoolio-preview-20261213`. A path-filtered GitHub workflow checks this website on pushes and pull requests.
 
-Connect this GitHub repository to a **new, isolated Cloudflare Pages project** using Pages Git integration:
+Cloudflare Pages project `skoolio-website-preview` is connected to that branch through native GitHub integration:
 
 | Setting | Value |
 | --- | --- |
@@ -41,18 +41,21 @@ Connect this GitHub repository to a **new, isolated Cloudflare Pages project** u
 | Build output directory | `dist` |
 | Environment variable | `NODE_VERSION=22` |
 | Build watch include path | `website/*` |
-| Production branch | Select the website's approved release branch |
+| Production branch | `website/skoolio-preview-20261213` (preview project only) |
+| Site URL | `https://skoolio-website-preview.pages.dev` |
+| Environment variable | `PUBLIC_SITE_URL=https://skoolio-website-preview.pages.dev` |
+| Environment variable | `ASTRO_TELEMETRY_DISABLED=1` |
 
 Git integration automatically builds commits and provides branch/PR previews. Start on the generated pages.dev address. Do not attach the production domain during design review. No Astro Cloudflare server adapter is needed: this project outputs static files compatible with Pages. The existing root Wrangler configurations belong to the backend and must not be used to deploy this website.
 
 Cloudflare reference: https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/
 Static build configuration: https://developers.cloudflare.com/pages/configuration/build-configuration/
 
-External setup remains pending until the GitHub branch and new Pages project are connected. This preparation does not alter DNS, email, APIs, Workers, or backend infrastructure.
+Changes pushed to this branch automatically build the isolated preview. Cloudflare's term "production branch" identifies the branch served at this project's pages.dev address; it does not mean the public Skoolio domain has been switched. No custom domain is attached. Before a public launch, complete the remaining detail pages, replace pending legal documents, set the final URL and enable indexing. Then attach the approved custom domain through Pages, preserving all existing mail and application subdomain records.
 
 ## Browser verification
 
-With the dev server running, `node scripts/browser-check.mjs` checks desktop and mobile overflow, homepage links, menu interactions, keyboard tabs, PlaySmart and RunSmart tabs, Afrikaans content and Markdown rendering in local Chrome. Screenshots are written to ignored `artifacts/`. The script uses Node's built-in WebSocket and a temporary Chrome profile. Set `PREVIEW_URL` to use another local port. Chrome's default macOS path is used.
+With the dev server running, `node scripts/browser-check.mjs` checks desktop and mobile overflow, homepage links, menu interactions, keyboard tabs, PlaySmart and RunSmart tabs, Afrikaans content and Markdown rendering in local Chrome. Screenshots are written to ignored `artifacts/`. The script uses Node's built-in WebSocket and a temporary Chrome profile. Set `PREVIEW_URL` to check another local port or the hosted preview. Chrome's default macOS path is used.
 
 Design system, brand provenance and phase-one architecture: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 
