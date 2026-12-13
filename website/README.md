@@ -53,6 +53,8 @@ Static build configuration: https://developers.cloudflare.com/pages/configuratio
 
 Changes pushed to this branch automatically build the isolated preview. Cloudflare's term "production branch" identifies the branch served at this project's pages.dev address; it does not mean the public Skoolio domain has been switched. No custom domain is attached. Before a public launch, complete the remaining detail pages, replace pending legal documents, set the final URL and enable indexing. Then attach the approved custom domain through Pages, preserving all existing mail and application subdomain records.
 
+The first Git-backed Pages deployment succeeded on 13 December 2026. The preview responds over HTTPS with `X-Robots-Tag: noindex, nofollow`. GitHub's website and existing support-platform checks both passed. The domain's authoritative nameservers are already Cloudflare; website cutover belongs there, not in xneelo's DNS editor. The existing production website remains in place while launch content is completed.
+
 ## Browser verification
 
 With the dev server running, `node scripts/browser-check.mjs` checks desktop and mobile overflow, homepage links, menu interactions, keyboard tabs, PlaySmart and RunSmart tabs, Afrikaans content and Markdown rendering in local Chrome. Screenshots are written to ignored `artifacts/`. The script uses Node's built-in WebSocket and a temporary Chrome profile. Set `PREVIEW_URL` to check another local port or the hosted preview. Chrome's default macOS path is used.
