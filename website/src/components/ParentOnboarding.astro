@@ -1,0 +1,5 @@
+---
+import {Image} from 'astro:assets';import centre from '../assets/playsmart/tina-cowley.webp';import {portals,portalCopy} from '../config/portals';import type {Locale} from '../config/site';
+const {locale}=Astro.props as {locale:Locale};const t=portalCopy[locale];
+---
+<aside class="parent-onboarding container"><div class="onboarding-brand"><Image src={centre} alt="Tina Cowley Reading Centres" width={90} loading="lazy"/></div><div><span class="eyebrow">{t.parentsLabel}</span><h2 class="whitespace-pre-line">{t.parentsTitle}</h2><p>{t.parentsText}</p><a class="text-link" href={portals.tinaCowleyParentLogin}>{t.parentCta} ↗</a><p class="scope-note">{t.scope}</p></div></aside>

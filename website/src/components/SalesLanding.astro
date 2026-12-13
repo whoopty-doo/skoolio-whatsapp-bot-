@@ -1,0 +1,28 @@
+---
+import PlaySmartCrew from './PlaySmartCrew.astro';import ParentOnboarding from './ParentOnboarding.astro';import {portalCopy} from '../config/portals';
+import Base from '../layouts/Base.astro';
+import Button from './Button.astro';
+import Glasses from './Glasses.astro';
+import {sales,salesContent,type SalesPage} from '../config/sales';
+import {learningWorlds,learningCopy,partnershipCategories} from '../config/learning-worlds';
+import {site,route,type Locale} from '../config/site';
+const {locale,slug}=Astro.props as {locale:Locale;slug:SalesPage};
+const t=sales[locale];const page=salesContent(locale,slug);const partner=slug==='partnerships';const family=['playsmart','parents'].includes(slug);
+const mailto=`mailto:${site.email}?subject=${encodeURIComponent(page.subject)}&body=${encodeURIComponent(page.body)}`;
+---
+<Base locale={locale} title={`${page.title.replace('\n',' ')} | Skoolio`} description={page.intro}>
+<section class="sales-hero"><div class="container"><span class="eyebrow">{page.eyebrow}</span><h1 class="whitespace-pre-line">{page.title}</h1><p>{page.intro}</p><div class="hero-actions"><Button href="#enquire">{page.cta}</Button><a class="text-link" href={route(locale,slug==='learning-world'?'playsmart':'learning-world')}>{slug==='learning-world'?'PlaySmart':t.worldCta} ↗</a></div><div class="sales-mark"><Glasses/></div></div></section>
+<section class="container section-space"><div class="practice-steps">{page.cards.map(([title,text],i)=><article><span class="step-number">0{i+1}</span><h2>{title}</h2><p>{text}</p></article>)}</div></section>
+{slug!=='educators'&&<section class="container sales-worlds">{learningWorlds.map(world=><article class="sales-partner"><div><span class="eyebrow">{t.existing} / {world.category[locale]}</span><h2>{world.name}</h2><p>{world.description[locale]}</p></div><a class="button button-secondary" href={route(locale,'learning-world/tina-cowley')}>{portalCopy[locale].profileCta} ↗</a></article>)}</section>}
+{family&&<><PlaySmartCrew locale={locale}/><ParentOnboarding locale={locale}/></>}{family&&<section class="container section-space sales-faq"><h2>{t.faq}</h2>{t.family.faq.map(([question,answer])=><details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</section>}
+<section class="container section-space" id="enquire"><div class="sales-enquiry"><div><span class="eyebrow">{t.next}</span><h2>{page.cta}</h2><p>{partner?learningCopy[locale].joinText:slug==='educators'?learningCopy[locale].submissionNote:page.intro}</p>{partner&&<p>{learningCopy[locale].joinRule}</p>}</div><div class="enquiry-action">
+{partner&&<><label for="partner-category">{t.categoryLabel}</label><select id="partner-category"><option value="">{t.selectPrompt}</option>{partnershipCategories.map(category=><option value={category.id}>{category.label[locale]}</option>)}<option value="reading">{t.reading}</option></select><p id="category-note" role="status" data-normal={t.categoryNote} data-reading={t.readingNote}>{t.categoryNote}</p><noscript><p>{learningCopy[locale].joinRule}</p></noscript></>}
+<a class="button enquiry-email" href={mailto} data-base={mailto} data-body={page.body} data-subject={page.subject} data-email={site.email}>{page.cta}<span aria-hidden="true">↗</span></a><p class="email-explanation">{t.contactNote}</p><a class="text-link professional-alternative" href={route(locale,'educators')} hidden>{t.professionalCta} ↗</a><p class="email-fallback">{t.fallback} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+</div></div></section>
+<section class="container sales-related"><a href={route(locale,'partnerships')}>{t.partnerCta} ↗</a><a href={route(locale,'educators')}>{t.professionalCta} ↗</a><a href={route(locale,'runsmart')}>RunSmart ↗</a></section>
+</Base>
+<script>
+const select=document.querySelector<HTMLSelectElement>('#partner-category');
+if(select){const link=document.querySelector<HTMLAnchorElement>('.enquiry-email')!;const note=document.querySelector<HTMLElement>('#category-note')!;const alternative=document.querySelector<HTMLElement>('.professional-alternative')!;const explanation=document.querySelector<HTMLElement>('.email-explanation')!;
+select.addEventListener('change',()=>{const reading=select.value==='reading';link.hidden=reading;explanation.hidden=reading;alternative.hidden=!reading;note.textContent=reading?note.dataset.reading!:note.dataset.normal!;const label=select.selectedOptions[0].textContent;link.href=select.value?`mailto:${link.dataset.email}?subject=${encodeURIComponent(link.dataset.subject+' — '+label)}&body=${encodeURIComponent(link.dataset.body+'\n'+label+'\n')}`:link.dataset.base!;});}
+</script>

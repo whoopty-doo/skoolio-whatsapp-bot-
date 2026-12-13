@@ -1,0 +1,5 @@
+---
+interface Props { light?: boolean }
+const {light=false}=Astro.props;
+---
+<img class="brand-logo" src={`/brand/skoolio-${light?'light':'dark'}.png`} alt="Skoolio — educational partner" width="660" height="176" fetchpriority="high"/>

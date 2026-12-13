@@ -1,0 +1,14 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import Brand from '../components/Brand.astro';
+import {copy,site,home,route,type Locale,pages} from '../config/site';
+interface Props {locale:Locale;title?:string;description?:string}
+const {locale,title='Skoolio — One World. Endless Learning.',description=copy[locale].intro}=Astro.props;const t=copy[locale];
+const canonical=site.url?new URL(Astro.url.pathname,site.url).href:undefined;
+const groups=[['playsmart','runsmart','learning-world','about'],['schools','learning-centres','franchises','tutoring-businesses'],['partnerships','contact','support','downloads','book-a-demo']];
+const schema={'@context':'https://schema.org','@type':'Organization',name:'Skoolio',description:'South African educational technology and software provider.',...(site.url?{url:site.url,logo:new URL('/brand/skoolio-dark.png',site.url).href}:{}),email:site.email};
+---
+<!doctype html><html lang={locale}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="icon" type="image/png" href="/brand/skoolio-dark.png"/><meta name="theme-color" content="#101114"/>{site.preview&&<meta name="robots" content="noindex,nofollow"/>}<meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:locale" content={locale==='en'?'en_ZA':'af_ZA'}/>{canonical&&<><link rel="canonical" href={canonical}/><meta property="og:url" content={canonical}/>{(['en','af'] as Locale[]).map(lang=><link rel="alternate" hreflang={lang} href={new URL(`${home(lang)}${Astro.url.pathname.replace(/^\/af(?=\/)/,'').replace(/^\//,'')}`,site.url).href}/>)}</>}</head><body><a class="skip-link" href="#main">{locale==='en'?'Skip to content':'Spring na inhoud'}</a><Navigation locale={locale}/><main id="main"><slot/></main><footer><div class="container footer-top"><div class="footer-brand"><a href={home(locale)}><Brand light/></a><p class="whitespace-pre-line">{t.footerText}</p><a href={`mailto:${site.email}`}>{site.email} ↗</a></div>{groups.map((group,i)=><div class="footer-column"><h2>{t.footerGroups[i]}</h2>{group.map(slug=><a href={route(locale,slug)}>{pages[slug as keyof typeof pages][locale==='en'?0:1]}</a>)}</div>)}</div><div class="container footer-bottom"><span>© {new Date().getFullYear()} Skoolio</span><span>{t.notice}</span><div>{['privacy','terms','account-deletion'].map((slug,i)=><a href={route(locale,slug)}>{t.legal[i]}</a>)}</div></div></footer><script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/></body></html>

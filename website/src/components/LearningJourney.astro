@@ -1,0 +1,14 @@
+---
+import {learningCopy,learningWorlds,partnershipCategories} from '../config/learning-worlds';
+import {route,type Locale} from '../config/site';
+import Button from './Button.astro';
+interface Props {locale:Locale;compact?:boolean}
+const {locale,compact=false}=Astro.props;const t=learningCopy[locale];
+---
+<section class:list={['learning-journey','section-space',{'journey-compact':compact}]} id="learning-worlds"><div class="container">
+<div class="section-heading"><div><span class="eyebrow">{t.label}</span><h2 class="whitespace-pre-line">{t.title}</h2></div><p>{t.intro}</p></div>
+<div class="practice-steps">{t.steps.map(([title,text],i)=><article><span class="step-number">0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+<div class="practice-action"><Button href={route(locale,'playsmart')}>{t.familyCta}</Button></div>
+<div class="partner-pair">{learningWorlds.map(world=><article class="existing-world"><span class="eyebrow">{t.partnerLabel}</span><span class="partner-category">{world.category[locale]}</span><h3>{world.name}</h3><p>{world.description[locale]}</p><a class="text-link" href={route(locale,'learning-world/tina-cowley')}>{t.partnerCta} ↗</a></article>)}<article class="professional-world"><span class="eyebrow">{t.professionalLabel}</span><h3 class="whitespace-pre-line">{t.professionalTitle}</h3><p>{t.professionalText}</p><a class="text-link" href={route(locale,'educators')}>{t.professionalCta} ↗</a></article></div>
+<div class="world-invitation"><div><span class="eyebrow">{t.joinLabel}</span><h3>{t.joinTitle}</h3><p>{t.joinText}</p></div><div><div class="category-chips">{partnershipCategories.map(category=><span>{category.label[locale]}</span>)}</div><p class="partner-rule">{t.joinRule}</p><a class="text-link" href={route(locale,'partnerships')}>{t.joinCta} ↗</a></div></div>
+</div></section>
