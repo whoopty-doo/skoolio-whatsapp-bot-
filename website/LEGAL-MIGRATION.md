@@ -12,6 +12,8 @@ Migrated from the public Skoolio WordPress REST API on 14 December 2026 at the o
 
 All original paths render the complete document directly, without a login or redirect. The original single-l spelling of `cancelation` is intentionally preserved. Canonical metadata points to the shorter routes. All routes also work under `/af/`, with Afrikaans navigation and a visible explanation that the published document is in English. The policy article itself has `lang="en"`. No Afrikaans legal translation has been invented.
 
+When a published Afrikaans translation is supplied, add a separate Markdown file with the same `slug`, `locale: af` and its own source metadata. The routes will select that translation automatically; absent translations continue to use the English source. The original URL aliases remain available in both languages.
+
 `account-deletion.en.md` reproduces section 19 of the published privacy policy, with a descriptive page title. Its page explicitly identifies it as an excerpt and links to the full policy. Update this excerpt whenever section 19 changes.
 
 Each document records `sourceUrl`, the WordPress `sourceModified` timestamp, and `sourceTextSha256`. The hash represents the decoded source text with whitespace removed, so formatting changes do not change its meaning. These are historical provenance fields: if policy wording is later amended, retain its source/version history rather than implying WordPress published the amendments. `published-source` means imported from a published document, not a new legal approval or compliance finding.

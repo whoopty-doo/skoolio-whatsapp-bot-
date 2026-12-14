@@ -5,11 +5,13 @@ import Button from '../components/Button.astro';
 import PortalLanding from '../components/PortalLanding.astro';
 import SalesLanding from '../components/SalesLanding.astro';
 import LegalPage from '../components/LegalPage.astro';
+import {legalPaths,localizedLegal} from '../config/legal';
 import {salesPages,type SalesPage} from '../config/sales';
 import {copy,locales,pages,home,site,products,type Locale} from '../config/site';
 export async function getStaticPaths(){
  const sections=locales.flatMap(locale=>Object.entries(pages).map(([slug,titles])=>({params:{path:`${locale==='af'?'af/':''}${slug}`},props:{locale,slug,title:titles[locale==='en'?0:1],entry:null}})));
- const legal=(await getCollection('legal')).flatMap(entry=>locales.flatMap(locale=>[entry.data.slug,...entry.data.aliases].map(slug=>({params:{path:`${locale==='af'?'af/':''}${slug}`},props:{locale,slug:entry.data.slug,title:entry.data.title,entry}}))));
+ const documents=await getCollection('legal');
+ const legal=locales.flatMap(locale=>localizedLegal(documents,locale).flatMap(entry=>legalPaths(documents,entry.data.slug).map(slug=>({params:{path:`${locale==='af'?'af/':''}${slug}`},props:{locale,slug:entry.data.slug,title:entry.data.title,entry}}))));
  return [...sections,...legal];
 }
 const {locale,slug,title,entry}=Astro.props as {locale:Locale;slug:string;title:string;entry:CollectionEntry<'legal'>|null};
