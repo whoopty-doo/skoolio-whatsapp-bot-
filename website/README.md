@@ -43,7 +43,8 @@ Cloudflare Pages project `skoolio-website-preview` is connected to that branch t
 | Build watch include path | `website/*` |
 | Production branch | `website/skoolio-preview-20261213` (preview project only) |
 | Site URL | `https://skoolio-website-preview.pages.dev` |
-| Environment variable | `PUBLIC_SITE_URL=https://skoolio-website-preview.pages.dev` |
+| Production environment variable | `PUBLIC_SITE_URL=https://www.skoolio.co.za` |
+| Preview environment variable | `PUBLIC_SITE_URL=https://skoolio-website-preview.pages.dev` |
 | Environment variable | `ASTRO_TELEMETRY_DISABLED=1` |
 
 Git integration is configured to build commits and provide branch/PR previews, but automatic push triggering has not yet been verified (see status below). Start on the generated pages.dev address. Do not attach the production domain during design review. No Astro Cloudflare server adapter is needed: this project outputs static files compatible with Pages. The existing root Wrangler configurations belong to the backend and must not be used to deploy this website.
@@ -53,9 +54,11 @@ Static build configuration: https://developers.cloudflare.com/pages/configuratio
 
 Cloudflare accepted the GitHub source configuration and successfully cloned and built the website when a deployment was explicitly triggered through the Pages API. Two subsequent Git pushes did not create automatic deployments. Check/reconnect the Cloudflare GitHub application and its repository access in the dashboard, then verify a website commit produces a successful push-triggered deployment. Do not treat automatic deployment as complete until this succeeds.
 
-Cloudflare's term "production branch" identifies the branch served at this project's pages.dev address; it does not mean the public Skoolio domain has been switched. No custom domain is attached. Before a public launch, complete the remaining detail pages, replace pending legal documents, set the final URL and enable indexing. Then attach the approved custom domain through Pages, preserving all existing mail and application subdomain records.
+Cloudflare's term "production branch" identifies the branch served at this project's pages.dev address. On 14 December 2026, the owner explicitly approved switching `www.skoolio.co.za` with the current unfinished pages and legal placeholders. The `www` custom domain is attached to Pages, and the production site URL is configured. DNS cutover remains pending: the available Cloudflare OAuth login has Pages access but no DNS-record access. No DNS, mail, apex-domain, or application-subdomain records were changed. Search indexing remains disabled while content is unfinished.
 
-The first Git-backed Pages deployment succeeded on 13 December 2026. The preview responds over HTTPS with `X-Robots-Tag: noindex, nofollow`. GitHub's website and existing support-platform checks both passed. The domain's authoritative nameservers are already Cloudflare; website cutover belongs there, not in xneelo's DNS editor. The existing production website remains in place while launch content is completed.
+To complete the approved cutover, use Cloudflare's custom-domain setup for this project, or update only the existing `www` website DNS record to `CNAME www → skoolio-website-preview.pages.dev` (proxied). Record its previous value first for rollback. Preserve all other records, including the apex, mail and application subdomains. Verify Pages reports the custom domain active and that `https://www.skoolio.co.za/` serves the new site over HTTPS. Do not declare the switch complete until these checks pass.
+
+The first Git-backed Pages deployment succeeded on 13 December 2026. The preview responds over HTTPS with `X-Robots-Tag: noindex, nofollow`. GitHub's website and existing support-platform checks both passed. The domain's authoritative nameservers are already Cloudflare; website cutover belongs there, not in xneelo's DNS editor. The existing production website remains in place until the pending DNS cutover is completed.
 
 ## Browser verification
 
