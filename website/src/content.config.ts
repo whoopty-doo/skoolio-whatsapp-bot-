@@ -9,9 +9,15 @@ const legal = defineCollection({
  }),
  schema: z.object({
   title: z.string(),
+  titleAf: z.string(),
   locale: z.enum(['en', 'af']),
-  slug: z.enum(['privacy', 'terms', 'account-deletion']),
-  status: z.literal('pending-review'),
+  slug: z.enum(['privacy', 'terms', 'account-deletion', 'refunds', 'cancellation', 'centre-parent-student']),
+  status: z.literal('published-source'),
+  aliases: z.array(z.string().regex(/^[a-z0-9-]+$/)).default([]),
+  sourceUrl: z.url(),
+  sourceModified: z.string(),
+  sourceTextSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  sourceSection: z.string().optional(),
  }),
 });
 export const collections = { legal };

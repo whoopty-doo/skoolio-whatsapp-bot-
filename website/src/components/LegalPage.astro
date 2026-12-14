@@ -1,0 +1,31 @@
+---
+import {getCollection,render,type CollectionEntry} from 'astro:content';
+import Base from '../layouts/Base.astro';
+import {route,type Locale} from '../config/site';
+interface Props {locale:Locale;entry:CollectionEntry<'legal'>}
+const {locale,entry}=Astro.props;
+const {Content,headings}=await render(entry);
+const documents=await getCollection('legal');
+const title=locale==='af'?entry.data.titleAf:entry.data.title;
+const sections=headings.filter(heading=>heading.depth===2);
+---
+<Base locale={locale} title={`${title} | Skoolio`} description={title} canonicalPath={route(locale,entry.data.slug)}>
+ <section class="container legal-page">
+  <span class="eyebrow">PLAYSMART / {locale==='af'?'BELEIDE':'POLICIES'}</span>
+  {locale!==entry.data.locale&&<p class="legal-language-note" role="note">Hierdie gepubliseerde dokument is tans slegs in Engels beskikbaar. Die oorspronklike Engelse teks word hieronder vertoon.</p>}
+  {entry.data.sourceSection&&<p class="legal-language-note">{locale==='af'?'Hierdie bladsy bevat afdeling 19 van die gepubliseerde PlaySmart-privaatheidsbeleid.':'This page reproduces section 19 of the published PlaySmart privacy policy.'} <a href={route(locale,'privacy')}>{locale==='af'?'Lees die volledige beleid':'Read the full policy'} ↗</a></p>}
+  <div class="legal-layout">
+   <aside class="legal-navigation">
+    <nav aria-label={locale==='af'?'PlaySmart-beleide':'PlaySmart policies'}>
+     <h2>{locale==='af'?'PlaySmart-beleide':'PlaySmart policies'}</h2>
+     <ul>{documents.map(document=><li><a href={route(locale,document.data.slug)} aria-current={document.id===entry.id?'page':undefined}>{locale==='af'?document.data.titleAf:document.data.title}</a></li>)}</ul>
+    </nav>
+    <details class="legal-contents">
+     <summary>{locale==='af'?'Op hierdie bladsy':'On this page'}</summary>
+     <ol>{sections.map(section=><li><a href={`#${section.slug}`} lang={entry.data.locale}>{section.text}</a></li>)}</ol>
+    </details>
+   </aside>
+   <article class="legal-content" lang={entry.data.locale} data-policy={entry.data.slug}><Content/></article>
+  </div>
+ </section>
+</Base>

@@ -38,7 +38,19 @@ try {
  await loadImages();shot=await c('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});await writeFile('artifacts/home-mobile.png',Buffer.from(shot.data,'base64'));
  await navigate('/af/');assert.equal(await evaluate('document.documentElement.lang'),'af');assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'),true);
  for(const width of [320,768,1024]){await c('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<700});assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'),true,`Overflow at ${width}`);}
- await navigate('/af/privacy/');assert.ok((await evaluate('document.body.textContent')).includes('Wag op goedgekeurde inhoud'));
+ await navigate('/af/privacy/');assert.ok((await evaluate('document.body.textContent')).includes('tans slegs in Engels beskikbaar'));
+ assert.equal(await evaluate("document.querySelector('article[data-policy]').lang"),'en');
+ assert.ok((await evaluate("document.querySelector('article[data-policy]').textContent")).includes('PLAYSMART PRIVACY POLICY'));
+ for(const slug of ['playsmart-privacy-policy','playsmart-terms','playsmart-refund-policy','playsmart-cancelation-policy','playsmart-tenant-parent-student-policy']){
+  const response=await fetch(origin+'/'+slug+'/');assert.equal(response.status,200,`Existing policy URL ${slug}`);
+ }
+ await navigate('/account-deletion/');assert.ok((await evaluate("document.querySelector('article[data-policy]').textContent")).includes('19. ACCOUNT CLOSURE AND DATA DELETION'));
+ await navigate('/playsmart-privacy-policy/');
+ for(const width of [320,390,1440]){await c('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<700});assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'),true,`Policy overflow at ${width}`);}
+ await evaluate("document.querySelector('.legal-contents').open=true");
+ const anchor=await evaluate("document.querySelector('.legal-contents a').getAttribute('href')");
+ assert.equal(await evaluate(`Boolean(document.getElementById(${JSON.stringify(anchor.slice(1))}))`),true,'Policy contents link target');
+ await loadImages();shot=await c('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile('artifacts/privacy-desktop.png',Buffer.from(shot.data,'base64'));
  for(const locale of ['', 'af/']){
   await navigate('/'+locale+'partnerships/');
   await evaluate("document.querySelector('#partner-category').value='reading';document.querySelector('#partner-category').dispatchEvent(new Event('change'))");

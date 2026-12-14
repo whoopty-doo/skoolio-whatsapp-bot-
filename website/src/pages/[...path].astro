@@ -1,27 +1,27 @@
 ---
-import {getCollection,render,type CollectionEntry} from 'astro:content';
+import {getCollection,type CollectionEntry} from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import PortalLanding from '../components/PortalLanding.astro';
 import SalesLanding from '../components/SalesLanding.astro';
+import LegalPage from '../components/LegalPage.astro';
 import {salesPages,type SalesPage} from '../config/sales';
 import {copy,locales,pages,home,site,products,type Locale} from '../config/site';
 export async function getStaticPaths(){
  const sections=locales.flatMap(locale=>Object.entries(pages).map(([slug,titles])=>({params:{path:`${locale==='af'?'af/':''}${slug}`},props:{locale,slug,title:titles[locale==='en'?0:1],entry:null}})));
- const legal=(await getCollection('legal')).map(entry=>({params:{path:`${entry.data.locale==='af'?'af/':''}${entry.data.slug}`},props:{locale:entry.data.locale,slug:entry.data.slug,title:entry.data.title,entry}}));
+ const legal=(await getCollection('legal')).flatMap(entry=>locales.flatMap(locale=>[entry.data.slug,...entry.data.aliases].map(slug=>({params:{path:`${locale==='af'?'af/':''}${slug}`},props:{locale,slug:entry.data.slug,title:entry.data.title,entry}}))));
  return [...sections,...legal];
 }
 const {locale,slug,title,entry}=Astro.props as {locale:Locale;slug:string;title:string;entry:CollectionEntry<'legal'>|null};
 const t=copy[locale];
-const Content=entry?(await render(entry)).Content:null;
 const product=products.find(p=>p.id===slug);
 const contact=['contact','book-a-demo','support'].includes(slug);
 ---
-{['downloads','support','learning-world/tina-cowley'].includes(slug)?<PortalLanding locale={locale} slug={slug}/>:salesPages.includes(slug as SalesPage)?<SalesLanding locale={locale} slug={slug as SalesPage}/>:<Base locale={locale} title={`${title} | Skoolio`}>
+{entry?<LegalPage locale={locale} entry={entry}/>:['downloads','support','learning-world/tina-cowley'].includes(slug)?<PortalLanding locale={locale} slug={slug}/>:salesPages.includes(slug as SalesPage)?<SalesLanding locale={locale} slug={slug as SalesPage}/>:<Base locale={locale} title={`${title} | Skoolio`}>
  <section class="container detail-page">
   <span class="eyebrow">SKOOLIO / {locale==='en'?'OUR WORLD':'ONS WÊRELD'}</span>
   <h1>{title}</h1>
-  {Content?<div class="legal-content"><Content/></div>:product?<>
+  {product?<>
    <h2>{product.position[locale]}</h2><p>{product.description[locale]}</p>
    <ul class="detail-features">{product.features[locale].map(f=><li>{f}</li>)}</ul><p>{t.pendingText}</p>
   </>:<><h2>{contact?t.contact:t.pending}</h2><p>{t.pendingText}</p></>}

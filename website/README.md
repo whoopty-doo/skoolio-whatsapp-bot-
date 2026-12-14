@@ -17,14 +17,14 @@ Open http://localhost:4321 (Afrikaans: /af/). `npm run build` checks TypeScript 
 - `src/config/site.ts`: bilingual copy, navigation, product section registry.
 - `src/styles/global.css`: shared design tokens, responsive layouts, animation and reduced-motion support.
 - `src/components/`: navigation, brand, buttons, homepage, original CSS illustration and interactive activity preview.
-- `src/content/legal/*.md`: separate English/Afrikaans privacy and terms files, rendered through Astro content collections (including account deletion). Replace pending placeholders with approved documents and update the schema status when policies are approved.
+- `src/content/legal/*.md`: published PlaySmart policies migrated from WordPress, rendered through Astro content collections. Edit each policy independently. English source documents are shared by both language routes; Afrikaans pages explicitly identify the English content until published translations are available. See [LEGAL-MIGRATION.md](LEGAL-MIGRATION.md) for original URLs, source metadata and update instructions.
 - `src/pages/[...path].astro`: intentionally pending detail pages; replace with verified content as the site expands.
 
 Fonts are bundled locally. No analytics, cookies or account/backend integrations are introduced. Images are local; public Skoolio videos are loaded on user request. PlaySmart uses original portal artwork and character introductions. RunSmart remains a labelled interface concept. A published Tina Cowley lesson example appears only on its own Learning World page.
 
 ## Content provenance and launch work
 
-Product capabilities and corporate positioning come from the owner's supplied phase-one creative brief. The seven supplied brand assets were inspected; exact palette values and asset usage are documented in DESIGN-SYSTEM.md. No pricing, testimonials, certifications, partnerships, statistics or real product media are invented. Additional product media, approved policy text and fuller secondary-page content remain pending. Contact email and phone are from the supplied email-signature image.
+Product capabilities and corporate positioning come from the owner's supplied phase-one creative brief. The seven supplied brand assets were inspected; exact palette values and asset usage are documented in DESIGN-SYSTEM.md. No pricing, testimonials, certifications, partnerships, statistics or real product media are invented. The published PlaySmart legal policies were migrated from WordPress on 14 December 2026. These remain specifically PlaySmart policies; they are not relabelled as policies for every Skoolio product. Additional product media and fuller secondary-page content remain pending. Contact email and phone are from the supplied email-signature image.
 
 Set `PUBLIC_SITE_URL` to the approved preview/production URL for sitemap and canonical/hreflang metadata. The local fallback for sitemap URLs is http://localhost:4321. Indexing is disabled in `site.preview`, `public/robots.txt` and `public/_headers`; update all three only for an approved launch. Central pricing/download values intentionally remain empty.
 
